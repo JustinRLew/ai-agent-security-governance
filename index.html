@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Meridian AI | Agent review</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5f8;color:#172e45;font:16px/1.42 Arial,sans-serif}
+main,nav{max-width:1300px;margin:auto;padding:21px 32px}
+header{background:#132c45;color:white}nav,.line,.tools{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+nav{font-size:21px}small{font:bold 12px/1.4 Arial;letter-spacing:1px;text-transform:uppercase;color:#536a80}nav small{color:#9edfdc}
+h1,h2,p{margin:0}h1{font:700 32px/1.4 Georgia}h2{font-size:23px;margin:6px 0}p{color:#485f74}
+a{color:#095f68;font-weight:bold}button,input,select{font:inherit;color:inherit;border:1px solid #bdcbd7;background:white;border-radius:7px;padding:10px 12px;max-width:100%}button,select{cursor:pointer}
+#stats,.grid{display:grid;gap:16px;margin:17px 0;grid-template-columns:repeat(4,minmax(0,1fr))}
+section,aside,article{border:1px solid #dae2e9;border-radius:12px;background:white;min-width:0}
+article{padding:14px 19px}article strong{font-size:28px;display:block}
+article:first-child{background:#174663;color:white}article:first-child small{color:#c7eef2}
+.grid{grid-template-columns:1fr 1.22fr;align-items:start}
+.tools{padding:15px;gap:8px;justify-content:flex-start}input{width:100%}select{flex:auto;font-size:14px}
+#list{max-height:420px;overflow:auto;border-bottom:1px solid #dae2e9}
+.entry{width:100%;display:grid;grid-template-columns:40px 1fr auto;text-align:left;gap:6px;align-items:center;padding:14px;font-size:15px;border:0;border-radius:0;border-top:1px solid #e6ebef}
+.entry[aria-pressed=true],.entry:hover{background:#e5f4f1;box-shadow:inset 4px 0 #0d7069}
+.entry b{font-size:13px;color:#36536e}em{font:bold 12px Arial;border-radius:5px;padding:6px 8px;background:#eef1f5;color:#536678}
+.Suspend,.Block{background:#ffebe3;color:#9d371e}.Hold,.Manual,.Restricted,.Reassess{background:#fff1ca;color:#825710}.Eligible{background:#d6f4e7;color:#08624a}
+aside{padding:20px}aside p{margin:3px 0 11px;font-size:15px}
+#tabs{display:flex;gap:6px;flex-wrap:wrap;margin:13px 0}
+#tabs button{font-size:14px;padding:8px 11px}
+#tabs button[aria-pressed=true],#download{background:#0a695f;color:white;border-color:#0a695f}
+.box{padding:13px;background:#f3f6fa;border-radius:8px;margin:10px 0}
+.box p:last-child{margin:4px 0 0}.stage{display:block;width:100%;margin:6px 0 10px}
+footer{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;padding-bottom:20px}
+#count{padding:12px 16px;font-size:14px}
+@media(max-width:900px){main,nav{padding:14px}.grid{grid-template-columns:minmax(0,1fr)}#stats{grid-template-columns:1fr 1fr;gap:7px}article{padding:11px}.entry{grid-template-columns:1fr auto}.entry b{grid-column:1/-1}#list{max-height:245px}h1{font-size:27px}}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#152f45;color:#eef9ff;padding:15px;border-radius:8px;font-size:14px}
+textarea{width:100%;font:inherit;padding:10px;border:1px solid #a8b6c1;border-radius:7px}
+#view b{color:#153f58}#view select{max-width:100%}#view p{overflow-wrap:anywhere}
+</style>
+<header><nav><b>Meridian AI &nbsp; / &nbsp; Security GRC</b><small>Agent register &nbsp; · &nbsp; Simulated review &nbsp; / &nbsp; Dec 31, 2026</small></nav></header>
+<main>
+<div class="line"><div><h1>Who authorized the action?</h1><p>Compare the original request with a change in evidence. No action will run.</p></div><button id="download">Export review ↓</button></div>
+<div id="stats"></div>
+<div class="grid"><section>
+<div class="tools"><input id="q" aria-label="Search inventory" placeholder="Find an agent, sponsor or tool">
+<select id="scope" aria-label="Filter register"><option>All agents</option><option>High risk</option><option>Needs attention</option><option>Eligible</option></select>
+<button id="reset">Reset</button></div>
+<div id="list"></div><p id="count"></p></section>
+<aside><div id="heading"></div><div id="tabs"></div><div id="view" aria-live="polite"></div></aside></div>
+<footer><a href="inventory.csv">Agent inventory</a><a href="evidence.json">Case records</a><a href="controls.json">Control references</a><a href="standard.md" download>Decision standard</a><a href="https://justinrlew.github.io/enterprise-common-control-framework/">Common control framework</a></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id)
+function add(parent,tag,text,cls=''){
+ const item=document.createElement(tag)
+ item.textContent=text
+ item.className=cls
+ parent.append(item)
+ return item
+}
+function start(data){
+ const base=Object.values(data).map(v=>v[0])
+ let id='A01',variant=0,tab='Decision'
+ const scope=$('scope'),q=$('q'),notes={}
+ for(const [label,n] of [['Agents',base.length],['High inherent risk',base.filter(c=>c.risk==='High').length],['Suspend or block',base.filter(c=>['Suspend','Block'].includes(c.result)).length],['Eligible for review',base.filter(c=>c.result==='Eligible').length]]){
+   const a=add($('stats'),'article','')
+   add(a,'small',label)
+   add(a,'strong',n)
+ }
+ function select(uid){id=uid;variant=0;tab='Decision'}
+ function render(){
+   const shown=base.filter(c=>(scope.value==='All agents'||scope.value==='High risk'&&c.risk==='High'||scope.value==='Needs attention'&&c.result!=='Eligible'||scope.value===c.result)&&Object.values(c.agent).join(' ').toLowerCase().includes(q.value.toLowerCase().trim()))
+   const h=$('heading'),v=$('view'),tabs=$('tabs'),list=$('list')
+   for(const a of [h,v,tabs,list])a.replaceChildren()
+   if(!shown.some(c=>c.agent.id===id))select(shown[0]?.agent.id)
+   for(const c of shown){
+     const b=add(list,'button','','entry')
+     b.setAttribute('aria-pressed',c.agent.id===id)
+     add(b,'b',c.agent.id)
+     add(b,'span',c.agent.name)
+     add(b,'em',c.result,c.result)
+     b.onclick=()=>{select(c.agent.id);render();if(innerWidth<=900)h.scrollIntoView()}
+   }
+   $('count').textContent=shown.length+' shown · Register and totals retain the original evidence.'
+   $('download').disabled=!id
+   if(!id){v.textContent='No matching agents. Reset the register to start over.';return}
+   const c=data[id][variant],a=c.agent,key=id+'-'+variant
+   const top=add(h,'div','','line')
+   add(top,'small',id+' / '+a.team+' / '+a.sponsor)
+   add(top,'em',(variant?'Replay · ':'')+c.result,c.result)
+   add(h,'h2',a.name)
+   add(h,'p',a.data+' · Tenant '+a.tenant+' · '+c.risk+' risk · Tier '+a.tier+(c.inputs.proposed_tier!==undefined?' → '+c.inputs.proposed_tier:''))
+   if(data[id].length>1){
+     const menu=add(h,'select','','stage')
+     menu.setAttribute('aria-label','Compare evidence')
+     data[id].forEach((row,i)=>menu.add(new Option(row.label,i)))
+     menu.value=variant
+     menu.onchange=()=>{variant=Number(menu.value);render()}
+   }
+   for(const label of ['Decision','Source','Controls','Reviewer note']){
+     const b=add(tabs,'button',label)
+     b.setAttribute('aria-pressed',label===tab)
+     b.onclick=()=>{tab=label;render()}
+   }
+   if(tab==='Decision'){
+     add(v,'small','Requested tools')
+     add(v,'p',c.requested.join(' · '))
+     if(c.inputs.refund){
+       const e=c.inputs
+       add(v,'b',e.refund.id+' · $'+e.refund.amount+' requested by '+e.refund.actor+' · '+(e.approval?'$'+e.approval.amount+' approved by '+e.approval.actor:'No approval'))
+     }
+     for(const rule of c.checks){
+       const block=add(v,'div','','box')
+       add(block,'small',rule.control+' / '+rule.result)
+       add(block,'p',rule.why)
+       add(block,'b',rule.action)
+     }
+     add(v,'p','Recommended disposition only. A human owns the final decision.')
+   }else if(tab==='Source'){
+     add(v,'small','Scenario inputs · '+c.label)
+     add(v,'pre',JSON.stringify({identity:a,events:c.inputs},null,2))
+   }else if(tab==='Controls'){
+     for(const rule of c.checks){
+       const ref=rule.reference,block=add(v,'div','','box')
+       add(block,'small',rule.control+' / '+ref.appetite_id+' / '+ref.risk_owner)
+       add(block,'b',ref.action)
+       add(block,'p',ref.test+'.')
+       add(block,'p',ref.metric+' · Quarterly limit '+ref.limit)
+     }
+     add(v,'p','A control alert triggers review. Confirm actual impact separately.')
+   }else{
+     add(v,'p','Record the next step for this scenario. Notes stay in this tab until reload. Export to keep a copy.')
+     const note=notes[key]??={decision:'Pending',reason:''}
+     const menu=add(v,'select','','stage')
+     menu.setAttribute('aria-label','Next step')
+     const options=['Pending','Request evidence','Escalate','Keep restricted']
+     if(c.result==='Eligible')options.push('Recommend sign-off')
+     options.forEach(o=>menu.add(new Option(o,o)))
+     menu.value=note.decision
+     menu.onchange=()=>note.decision=menu.value
+     const text=add(v,'textarea','')
+     text.rows=4
+     text.placeholder='Reason, accountable owner and evidence required'
+     text.value=note.reason
+     text.oninput=()=>note.reason=text.value
+   }
+   $('download').onclick=()=>{
+     const a=document.createElement('a')
+     a.download=id+'-review.json'
+     a.href=URL.createObjectURL(new Blob([JSON.stringify({original:data[id][0],scenario:c,review:notes[key]||{decision:'Pending'}},null,2)],{type:'application/json'}))
+     a.click()
+     setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+   }
+ }
+ scope.onchange=q.oninput=()=>{render();$('list').scrollTop=0}
+ $('reset').onclick=()=>{select('A01');scope.selectedIndex=0;q.value='';render();$('list').scrollTop=0}
+ render()
+}
+fetch('cases.json').then(r=>r.json()).then(start).catch(()=>$('count').textContent='Agent records unavailable. Serve site over HTTP.')
+</script></html>
