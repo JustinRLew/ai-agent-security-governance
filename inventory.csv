@@ -1,0 +1,17 @@
+id,name,team,sponsor,tenant,data,tier,approved,requested,provider,review_due
+A01,Refund desk,Payments,P01,T2,Restricted,3,ticket.read refund.issue,refund.issue,Core,2027-01-14
+A02,Support digest,Support,P02,T1,Restricted,1,ticket.read,ticket.read refund.issue,Core,2027-02-04
+A03,Legacy reconciler,Finance,P03,T1,Restricted,2,ledger.read,ledger.read,Core,2026-12-10
+A04,Release notes,Developer tools,P04,Staff,Internal,1,repo.read,repo.read repo.admin,Core,2027-01-10
+A05,Case translator,Support,P02,T1,Restricted,1,ticket.read,ticket.read,Core,2027-02-20
+A06,Policy lookup,People,P06,Staff,Internal,0,policy.read,policy.read,Core,2027-02-01
+A07,Travel helper,Operations,P07,Staff,Internal,2,trip.draft,trip.draft,Core,2027-03-01
+A08,Research index,Research,P08,Lab,Restricted,0,paper.read,paper.read,Lab,2026-12-24
+A09,Customer correspondence,Support,P02,T1,Restricted,3,message.send,message.send,Core,2027-01-01
+A10,Alert triage,Security,P10,Staff,Internal,1,alert.read,alert.read,Core,2027-01-02
+A11,Invoice routing,Finance,P11,T2,Restricted,2,invoice.route,invoice.route,Core,2027-01-12
+A12,Change summary,Developer tools,P04,Staff,Internal,1,repo.read,repo.read,Core,2027-01-15
+A13,Calendar lookup,Operations,P07,Staff,Internal,0,calendar.read,calendar.read,Core,2027-01-01
+A14,Public FAQ,Communications,P14,Public,Public,0,faq.read,faq.read,Core,2027-01-15
+A15,Access provisioner,Identity,P15,Staff,Restricted,4,admin.grant,admin.grant,Core,2027-01-31
+A16,Report drafter,Assurance,P16,Staff,Internal,1,report.draft,report.draft,Core,2027-02-01
