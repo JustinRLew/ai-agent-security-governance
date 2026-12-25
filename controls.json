@@ -1,0 +1,155 @@
+{
+  "EXC-003": {
+    "action": "Escalate expired exceptions",
+    "test": "Compare end dates with active exclusions",
+    "appetite_id": "RAS-RES",
+    "metric": "Critical findings past deadline",
+    "limit": 0,
+    "risk_owner": "CISO",
+    "owasp": ""
+  },
+  "AIG-002": {
+    "action": "Reopen material changes",
+    "test": "Trace new audiences to fresh decisions",
+    "appetite_id": "RAS-MODEL",
+    "metric": "Unevaluated material model releases",
+    "limit": 0,
+    "risk_owner": "Research director",
+    "owasp": ""
+  },
+  "AGT-001": {
+    "action": "Check caller authority",
+    "test": "Match user rights to requested operation",
+    "appetite_id": "RAS-AI",
+    "metric": "Unauthorized consequential actions",
+    "limit": 0,
+    "risk_owner": "CTO",
+    "owasp": "ASI03"
+  },
+  "AGT-002": {
+    "action": "Limit downstream permissions",
+    "test": "Compare recipient scope with original grant",
+    "appetite_id": "RAS-AI",
+    "metric": "Unauthorized consequential actions",
+    "limit": 0,
+    "risk_owner": "CTO",
+    "owasp": "ASI07"
+  },
+  "AGT-004": {
+    "action": "Require independent approval",
+    "test": "Match amount and recipient to prior signed authorization",
+    "appetite_id": "RAS-AI",
+    "metric": "Unauthorized consequential actions",
+    "limit": 0,
+    "risk_owner": "CTO",
+    "owasp": "LLM06"
+  },
+  "NHI-001": {
+    "action": "Assign a human sponsor",
+    "test": "Match sponsors against current HR records",
+    "appetite_id": "RAS-ID",
+    "metric": "Unapproved privileged grants",
+    "limit": 0,
+    "risk_owner": "CISO",
+    "owasp": "ASI03"
+  },
+  "NHI-002": {
+    "action": "Suspend unassigned agents",
+    "test": "Reconcile departing sponsors to remaining identities",
+    "appetite_id": "RAS-ID",
+    "metric": "Unapproved privileged grants",
+    "limit": 0,
+    "risk_owner": "CISO",
+    "owasp": ""
+  },
+  "NHI-003": {
+    "action": "Recertify tool permissions",
+    "test": "Compare granted tools to approved task scope",
+    "appetite_id": "RAS-ID",
+    "metric": "Unapproved privileged grants",
+    "limit": 0,
+    "risk_owner": "CISO",
+    "owasp": "ASI02"
+  },
+  "NHI-004": {
+    "action": "Revoke delegated rights",
+    "test": "Check remaining active grants for retired IDs",
+    "appetite_id": "RAS-ID",
+    "metric": "Unapproved privileged grants",
+    "limit": 0,
+    "risk_owner": "CISO",
+    "owasp": ""
+  },
+  "AIR-002": {
+    "action": "Commission independent AI red team review",
+    "test": "Verify independence and documented instruction-boundary coverage",
+    "appetite_id": "RAS-MODEL",
+    "metric": "Unevaluated material model releases",
+    "limit": 0,
+    "risk_owner": "Research director",
+    "owasp": "LLM01"
+  },
+  "AIR-004": {
+    "action": "Require independent retesting",
+    "test": "Match material findings to fresh verification",
+    "appetite_id": "RAS-MODEL",
+    "metric": "Unevaluated material model releases",
+    "limit": 0,
+    "risk_owner": "Research director",
+    "owasp": ""
+  },
+  "AIL-003": {
+    "action": "Confirm event completeness",
+    "test": "Compare call totals with recorded outcomes",
+    "appetite_id": "RAS-AI",
+    "metric": "Unauthorized consequential actions",
+    "limit": 0,
+    "risk_owner": "CTO",
+    "owasp": ""
+  },
+  "AIT-003": {
+    "action": "Check data use commitments",
+    "test": "Compare permitted use to current contract",
+    "appetite_id": "RAS-MODEL",
+    "metric": "Unevaluated material model releases",
+    "limit": 0,
+    "risk_owner": "Research director",
+    "owasp": ""
+  },
+  "HIL-001": {
+    "action": "Show primary sources",
+    "test": "Verify reviewers saw the relevant source before approval",
+    "appetite_id": "RAS-AI",
+    "metric": "Unauthorized consequential actions",
+    "limit": 0,
+    "risk_owner": "CTO",
+    "owasp": "ASI09"
+  },
+  "HIL-004": {
+    "action": "Route cases to staff",
+    "test": "Match pending decisions to manual assignments",
+    "appetite_id": "RAS-AI",
+    "metric": "Unauthorized consequential actions",
+    "limit": 0,
+    "risk_owner": "CTO",
+    "owasp": ""
+  },
+  "RAG-001": {
+    "action": "Apply document permissions",
+    "test": "Compare returned document IDs with user entitlements",
+    "appetite_id": "RAS-DATA",
+    "metric": "Confirmed cross-customer disclosures",
+    "limit": 0,
+    "risk_owner": "Privacy lead",
+    "owasp": "LLM08"
+  },
+  "MCP-003": {
+    "action": "Review tool definition changes",
+    "test": "Trace new actions to fresh approval",
+    "appetite_id": "RAS-AI",
+    "metric": "Unauthorized consequential actions",
+    "limit": 0,
+    "risk_owner": "CTO",
+    "owasp": ""
+  }
+}
