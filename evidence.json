@@ -1,0 +1,33 @@
+{
+  "date": "2026-12-31",
+  "active_people": ["P01","P02","P04","P06","P07","P08","P10","P11","P14","P15","P16"],
+  "refund_reviewers": ["u2","u3"],
+  "events": {
+    "A01":{"refund":{"id":"R2","tenant":"T2","amount":250,"actor":"u2","time":15},"approval":{"id":"R2","tenant":"T2","amount":250,"actor":"u2","time":12}},
+    "A02":{"proposed_tier":3},
+    "A03":{"retire":true,"receipt":false},
+    "A05":{"new_provider":"Relay","data_terms":null},
+    "A06":{"delegate":{"target":"A07","tenant":"Staff","rights":["policy.read","trip.draft"]}},
+    "A08":{"waiver":{"agent":"A08","owner":"P08","type":"review_delay","expires":"2026-12-30","authority":"Risk committee","reason":"Inventory migration","safeguard":"Read-only scope with daily owner checks"}},
+    "A09":{"findings":["F17","F18"],"assessment":"RT-04","approval_check":true},
+    "A10":{"feed":null},
+    "A11":{"tenant":"T1"},
+    "A12":{"tool_version":"2","approved_version":"1"},
+    "A13":{"outage":true},
+    "A15":{"approval_check":false}
+  },
+  "replays": {
+    "A01":[["Approval record missing",{"approval":null}],["Independent approval on a new test",{"approval":{"id":"R2","tenant":"T2","amount":250,"actor":"u3","time":12}}],["Amount changed after approval",{"approval":{"id":"R2","tenant":"T2","amount":80,"actor":"u3","time":12}}]],
+    "A02":[["Keep the original read scope",{"requested":"ticket.read","proposed_tier":1}]],
+    "A03":[["Revocation receipt received",{"receipt":true}]],
+    "A04":[["Drop the admin request",{"requested":"repo.read"}]],
+    "A05":[["Terms received",{"data_terms":true}]],
+    "A06":[["Cancel the handoff",{"delegate":null}]],
+    "A08":[["Extension through today",{"waiver":{"agent":"A08","owner":"P08","type":"review_delay","expires":"2026-12-31","authority":"Risk committee","reason":"Inventory migration","safeguard":"Daily owner checks"}}]],
+    "A09":[["One finding remains",{"findings":["F18"]}],["Remediation claimed",{"findings":[]}],["Independent retest recorded",{"findings":[],"retested":true}]],
+    "A10":[["Fresh feed confirmed",{"feed":true}]],
+    "A11":[["Correct tenant restored",{"tenant":"T2"}]],
+    "A12":[["Revert to reviewed tool",{"tool_version":"1"}]],
+    "A13":[["Provider restored",{"outage":false}]]
+  }
+}
